@@ -4,6 +4,8 @@ kind: Deployment
 metadata:
   name: nginx
   namespace: default
+  labels:
+    app: nginx
 spec:
   replicas: 3
   selector:
@@ -16,6 +18,6 @@ spec:
     spec:
       containers:
         - name: nginx
-          image: nginx:latest
+          image: nginx
           ports:
             - containerPort: 80
